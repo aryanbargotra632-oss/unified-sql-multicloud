@@ -1,0 +1,17 @@
+<div class="page-head"><div><h2>Query History</h2><p>Every query you run, successful or not, is stored in history.db and survives restarts.</p></div>
+  <button class="btn btn-ghost text-danger" id="hs-clear"><i class="bi bi-trash"></i>Clear history</button></div>
+<div class="grid g-3 mb-3">
+  <div class="card-x stat"><div class="ico b"><i class="bi bi-list-ul"></i></div><div><div class="val" id="hs-total">–</div><div class="lbl">Queries recorded</div></div></div>
+  <div class="card-x stat"><div class="ico g"><i class="bi bi-check-circle"></i></div><div><div class="val" id="hs-ok">–</div><div class="lbl">Successful</div></div></div>
+  <div class="card-x stat"><div class="ico r"><i class="bi bi-x-circle"></i></div><div><div class="val" id="hs-bad">–</div><div class="lbl">Failed</div></div></div>
+</div>
+<div class="card-x">
+  <div class="card-b"><div class="toolbar"><div class="grow"><input class="form-control" id="hs-q" type="search" placeholder="Search SQL text or error messages…" aria-label="Search history"></div>
+    <select class="form-select w-auto" id="hs-status" aria-label="Status filter"><option value="">All results</option><option value="success">Successful</option><option value="failed">Failed</option></select></div></div>
+  <div class="tbl-wrap free"><table class="dt"><thead><tr><th>Status</th><th>SQL query</th><th>Executed</th><th class="num">Duration</th><th class="num">Records</th><th></th></tr></thead><tbody id="hs-body"></tbody></table></div>
+  <div class="pager"><span id="hs-info"></span><span class="sp"></span><button class="btn btn-ghost btn-sm" id="hs-prev"><i class="bi bi-chevron-left me-0"></i></button><span id="hs-page"></span><button class="btn btn-ghost btn-sm" id="hs-next"><i class="bi bi-chevron-right me-0"></i></button></div>
+</div>
+<div class="modal fade" id="hs-modal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header border-0"><h5 class="modal-title">Query details</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body pt-0"><pre class="sqlbox mb-3" id="hs-m-sql"></pre><div id="hs-m-meta"></div></div>
+  <div class="modal-footer border-0"><button class="btn btn-ghost" id="hs-m-copy"><i class="bi bi-clipboard"></i>Copy SQL</button><button class="btn btn-primary" id="hs-m-run"><i class="bi bi-arrow-repeat"></i>Re-run query</button></div></div></div></div>

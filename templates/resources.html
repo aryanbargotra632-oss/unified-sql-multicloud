@@ -1,0 +1,14 @@
+<div class="page-head"><div><h2>Resource Explorer</h2><p>Compute, storage and network resources from both clouds in a single table. Every row is read from the SQLite databases.</p></div></div>
+<div class="card-x">
+  <div class="card-b"><div class="toolbar">
+    <div class="grow"><input class="form-control" id="rx-q" type="search" placeholder="Search name, ID, account, region…" aria-label="Search resources"></div>
+    <select class="form-select w-auto" id="rx-provider" aria-label="Provider filter"><option value="">All providers</option></select>
+    <select class="form-select w-auto" id="rx-type" aria-label="Resource type filter"><option value="">All types</option></select>
+    <select class="form-select w-auto" id="rx-status" aria-label="Status filter"><option value="">All statuses</option></select>
+    <button class="btn btn-ghost" id="rx-reset"><i class="bi bi-x-circle"></i>Reset</button>
+  </div></div>
+  <div class="tbl-wrap free" style="overflow:auto"><table class="dt"><thead id="rx-head"></thead><tbody id="rx-body"></tbody></table></div>
+  <div class="pager"><span id="rx-info"></span><span class="sp"></span>
+    <label class="mb-0" for="rx-per">Rows</label><select class="form-select form-select-sm w-auto" id="rx-per"><option>10</option><option selected>25</option><option>50</option><option>100</option></select>
+    <button class="btn btn-ghost btn-sm" id="rx-prev"><i class="bi bi-chevron-left me-0"></i></button><span id="rx-page"></span><button class="btn btn-ghost btn-sm" id="rx-next"><i class="bi bi-chevron-right me-0"></i></button></div>
+</div>

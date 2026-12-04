@@ -1,0 +1,31 @@
+<div class="page-head"><div><h2>SQL Query Editor</h2><p>Write standard SQL against the unified tables, or join the provider databases directly with <code>aws.table</code> and <code>azure.table</code>.</p></div></div>
+<div class="editor-layout">
+  <aside class="card-x schema-panel" aria-label="Schema browser"><div class="card-h"><h3>Schema</h3><span class="sub">click to insert</span></div><div id="schema-tree"><div class="spinner-overlay"><span class="spinner-border spinner-border-sm"></span>Loading…</div></div></aside>
+  <div>
+    <div class="card-x mb-3">
+      <div class="card-b pb-2">
+        <div class="toolbar mb-3">
+          <button class="btn btn-primary" id="q-run"><i class="bi bi-play-fill"></i>Execute query</button>
+          <button class="btn btn-ghost" id="q-validate"><i class="bi bi-shield-check"></i>Validate</button>
+          <button class="btn btn-ghost" id="q-format"><i class="bi bi-text-indent-left"></i>Format SQL</button>
+          <button class="btn btn-ghost" id="q-clear"><i class="bi bi-eraser"></i>Clear</button>
+          <div class="dropdown"><button class="btn btn-ghost dropdown-toggle" data-bs-toggle="dropdown" id="q-samples-btn"><i class="bi bi-journal-code"></i>Load sample query</button>
+            <ul class="dropdown-menu sample-menu" id="q-samples"></ul></div>
+          <div class="ms-auto toolbar">
+            <label class="form-label mb-0" for="q-provider">Provider</label>
+            <select class="form-select form-select-sm w-auto" id="q-provider"><option value="all">All Providers</option><option value="aws">AWS Only</option><option value="azure">Azure Only</option></select>
+          </div>
+        </div>
+        <textarea id="q-sql" aria-label="SQL query"></textarea>
+        <div class="note mt-2 mb-1">Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to run. Read-only: only SELECT / WITH queries are accepted.</div>
+      </div>
+      <div class="status-bar" id="q-status"><span class="pill idle"><i class="bi bi-circle"></i>Ready</span><span>Execution time: <b>–</b></span><span>Records: <b>–</b></span></div>
+    </div>
+    <div id="q-error"></div>
+    <div class="card-x" id="q-result-card">
+      <div class="card-h"><h3>Results</h3><span class="sub" id="q-result-sub"></span>
+        <div class="ms-auto toolbar"><span id="q-chips"></span><button class="btn btn-ghost btn-sm" id="q-export" disabled><i class="bi bi-download"></i>Export CSV</button></div></div>
+      <div id="q-result"><div class="empty"><i class="bi bi-table"></i>Run a query to see results here.</div></div>
+    </div>
+  </div>
+</div>

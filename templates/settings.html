@@ -1,0 +1,15 @@
+<div class="page-head"><div><h2>Settings</h2><p>Server limits are fixed by environment variables. Editor preferences are stored in this browser.</p></div></div>
+<div class="grid g-2">
+  <div class="card-x"><div class="card-h"><h3>Editor preferences</h3></div><div class="card-b">
+    <div class="mb-3"><label class="form-label" for="st-provider">Default provider</label><select class="form-select" id="st-provider"><option value="all">All Providers</option><option value="aws">AWS Only</option><option value="azure">Azure Only</option></select></div>
+    <div class="mb-3"><label class="form-label" for="st-dialect">SQL dialect you write in</label><select class="form-select" id="st-dialect"></select>
+      <div class="note mt-1">Non-DuckDB dialects are translated to DuckDB by SQLGlot before running.</div></div>
+    <div class="mb-3"><label class="form-label" for="st-rows">Rows shown per results page</label><select class="form-select" id="st-rows"><option>25</option><option>50</option><option>100</option><option>250</option></select></div>
+    <button class="btn btn-primary" id="st-save"><i class="bi bi-check2"></i>Save preferences</button></div></div>
+  <div class="card-x"><div class="card-h"><h3>Server configuration</h3></div><div class="card-b"><dl class="kv" id="st-server"></dl></div></div>
+  <div class="card-x"><div class="card-h"><h3>About this project</h3></div><div class="card-b">
+    <p class="mb-2"><b>Unified SQL Interface for Multi-Cloud Infrastructure Management and Querying</b></p>
+    <p class="text-secondary mb-2">One SQL editor over two independent SQLite databases that stand in for AWS and Azure. DuckDB runs the queries (including cross-database JOINs) and SQLGlot parses and validates them.</p>
+    <p class="note mb-0">Stack: Flask, DuckDB, SQLGlot, SQLite, Pandas, Bootstrap 5, Chart.js, CodeMirror.</p></div></div>
+  <div class="card-x"><div class="card-h"><h3>System health</h3></div><div class="card-b"><div id="st-health"></div><button class="btn btn-ghost mt-3" id="st-check"><i class="bi bi-heart-pulse"></i>Run health check</button></div></div>
+</div>

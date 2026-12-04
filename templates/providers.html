@@ -1,0 +1,6 @@
+<div class="page-head"><div><h2>Cloud Providers</h2><p>Each provider is a local SQLite database that simulates a cloud inventory.</p></div>
+  <button class="btn btn-ghost" id="pv-refresh"><i class="bi bi-arrow-clockwise"></i>Refresh</button></div>
+<div class="alert-x info mb-3"><i class="bi bi-info-circle"></i><div><b>Simulated cloud data sources.</b> These are not live AWS or Azure accounts. The data is synthetic and stored in <code>aws.db</code> and <code>azure.db</code>.</div></div>
+<div class="grid g-2" id="pv-cards"><div class="spinner-overlay"><span class="spinner-border spinner-border-sm"></span>Loading…</div></div>
+<div class="card-x mt-3"><div class="card-h"><h3>How provider tables map to the unified schema</h3><span class="sub">defined in backend/unified_schema.py</span></div>
+  <div class="tbl-wrap free"><table class="dt"><thead><tr><th>Provider</th><th>Provider table</th><th>Unified category</th></tr></thead><tbody id="pv-mapping"></tbody></table></div></div>

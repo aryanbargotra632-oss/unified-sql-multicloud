@@ -1,0 +1,23 @@
+<div class="page-head"><div><h2>Query Benchmark</h2><p>Run a query several times, or compare two, and look at the measured execution times.</p></div></div>
+<div class="alert-x warn mb-3"><i class="bi bi-exclamation-triangle"></i><div><b>Local prototype benchmark.</b> Timings are measured on this server using DuckDB over two small SQLite files. They say nothing about real AWS or Azure performance.</div></div>
+<div class="card-x mb-3"><div class="card-b">
+  <div class="row g-3 mb-3">
+    <div class="col-md-5"><label class="form-label" for="bm-preset">Start from a preset</label><select class="form-select" id="bm-preset"><option value="">Custom queries</option></select></div>
+    <div class="col-md-3"><label class="form-label" for="bm-provider">Provider</label><select class="form-select" id="bm-provider"><option value="all">All Providers</option><option value="aws">AWS Only</option><option value="azure">Azure Only</option></select></div>
+    <div class="col-md-2"><label class="form-label" for="bm-runs">Runs per query</label><select class="form-select" id="bm-runs"><option>3</option><option selected>5</option><option>10</option><option>20</option></select></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-6"><label class="form-label" for="bm-a">Query A</label><textarea class="form-control mono" id="bm-a" rows="5" spellcheck="false">SELECT provider, COUNT(*) AS total FROM resources GROUP BY provider;</textarea></div>
+    <div class="col-lg-6"><label class="form-label" for="bm-b">Query B <span class="text-secondary fw-normal">(optional, for comparison)</span></label><textarea class="form-control mono" id="bm-b" rows="5" spellcheck="false"></textarea></div>
+  </div>
+  <div class="mt-3"><button class="btn btn-primary" id="bm-run"><i class="bi bi-speedometer2"></i>Run benchmark</button></div>
+</div></div>
+<div id="bm-error"></div>
+<div id="bm-out" class="d-none">
+  <div class="grid g-2 mb-3">
+    <div class="card-x"><div class="card-h"><h3>Average execution time</h3><span class="sub">milliseconds, lower is faster</span></div><div class="card-b"><div class="chart-box"><canvas id="bm-ch-avg" aria-label="Average execution time per query"></canvas></div></div></div>
+    <div class="card-x"><div class="card-h"><h3>Each run</h3><span class="sub">the first run is usually slowest</span></div><div class="card-b"><div class="chart-box"><canvas id="bm-ch-runs" aria-label="Execution time of each run"></canvas></div><div id="bm-legend"></div></div></div>
+  </div>
+  <div class="card-x"><div class="card-h"><h3>Measurements</h3><span class="sub" id="bm-meta"></span></div>
+    <div class="tbl-wrap free"><table class="dt"><thead><tr><th>Query</th><th>Type</th><th>Status</th><th class="num">Records</th><th class="num">Runs</th><th class="num">Min ms</th><th class="num">Avg ms</th><th class="num">Median ms</th><th class="num">Max ms</th><th class="num">Std dev</th><th class="num">vs fastest</th></tr></thead><tbody id="bm-body"></tbody></table></div></div>
+</div>

@@ -1,0 +1,23 @@
+<div class="page-head"><div><h2>Auto JOIN Builder</h2><p>Pick two tables, review the relationships the backend finds in the data, confirm the right ones, and get a ready-to-run JOIN.</p></div></div>
+<div class="stepper" id="aj-steps"><span class="s cur">1 Choose tables</span><span class="s">2 Confirm relationship</span><span class="s">3 Generate SQL</span></div>
+<div class="grid g-2 mb-3">
+  <div class="card-x"><div class="card-h"><h3>First table</h3></div><div class="card-b"><div class="row g-2">
+    <div class="col-5"><label class="form-label" for="aj-ldb">Database</label><select class="form-select" id="aj-ldb"></select></div>
+    <div class="col-7"><label class="form-label" for="aj-lt">Table</label><select class="form-select" id="aj-lt"></select></div></div></div></div>
+  <div class="card-x"><div class="card-h"><h3>Second table</h3></div><div class="card-b"><div class="row g-2">
+    <div class="col-5"><label class="form-label" for="aj-rdb">Database</label><select class="form-select" id="aj-rdb"></select></div>
+    <div class="col-7"><label class="form-label" for="aj-rt">Table</label><select class="form-select" id="aj-rt"></select></div></div></div></div>
+</div>
+<div class="mb-3"><button class="btn btn-primary" id="aj-detect"><i class="bi bi-search"></i>Detect relationships</button></div>
+<div id="aj-error"></div>
+<div class="card-x mb-3 d-none" id="aj-rel-card"><div class="card-h"><h3>Detected relationships</h3><span class="sub">select every pair that is logically related</span></div>
+  <div class="card-b"><div class="note mb-2" id="aj-note"></div><div class="d-grid gap-2" id="aj-rels"></div></div></div>
+<div class="card-x d-none" id="aj-gen-card"><div class="card-h"><h3>Generate query</h3></div><div class="card-b">
+  <div class="row g-3 align-items-end mb-3">
+    <div class="col-md-4"><label class="form-label" for="aj-type">JOIN type</label><select class="form-select" id="aj-type"><option value="INNER">INNER JOIN</option><option value="LEFT">LEFT JOIN</option><option value="RIGHT">RIGHT JOIN</option><option value="FULL">FULL OUTER JOIN</option></select></div>
+    <div class="col-md-3"><label class="form-label" for="aj-limit">Row limit (0 = none)</label><input class="form-control" id="aj-limit" type="number" min="0" value="100"></div>
+    <div class="col-md-5"><button class="btn btn-violet" id="aj-generate"><i class="bi bi-magic"></i>Generate query</button></div></div>
+  <div id="aj-out" class="d-none"><div class="note mb-2" id="aj-explain"></div><pre class="sqlbox" id="aj-sql"></pre>
+    <div class="toolbar mt-3"><button class="btn btn-primary" id="aj-open"><i class="bi bi-terminal"></i>Open in SQL editor</button><button class="btn btn-ghost" id="aj-preview"><i class="bi bi-eye"></i>Run preview here</button><button class="btn btn-ghost" id="aj-copy"><i class="bi bi-clipboard"></i>Copy SQL</button><span id="aj-valid"></span></div>
+    <div id="aj-preview-box" class="mt-3"></div></div>
+</div></div>

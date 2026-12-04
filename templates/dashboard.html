@@ -1,0 +1,21 @@
+<div class="page-head"><div><h2>Overview</h2><p>Live statistics calculated from the two SQLite databases each time this page loads.</p></div>
+  <button class="btn btn-ghost" id="dash-refresh"><i class="bi bi-arrow-clockwise"></i>Refresh</button></div>
+<div id="dash-error"></div>
+<div class="grid g-4 mb-3" id="dash-stats">
+  <div class="card-x stat"><div class="ico b"><i class="bi bi-cloud"></i></div><div><div class="val" data-k="total">–</div><div class="lbl">Total cloud resources</div></div></div>
+  <div class="card-x stat"><div class="ico o"><i class="bi bi-amazon"></i></div><div><div class="val" data-k="aws_total">–</div><div class="lbl">AWS resources</div></div></div>
+  <div class="card-x stat"><div class="ico b"><i class="bi bi-microsoft"></i></div><div><div class="val" data-k="azure_total">–</div><div class="lbl">Azure resources</div></div></div>
+  <div class="card-x stat"><div class="ico g"><i class="bi bi-play-circle"></i></div><div><div class="val" data-k="running">–</div><div class="lbl">Running resources</div></div></div>
+  <div class="card-x stat"><div class="ico r"><i class="bi bi-stop-circle"></i></div><div><div class="val" data-k="stopped">–</div><div class="lbl">Stopped resources</div></div></div>
+  <div class="card-x stat"><div class="ico v"><i class="bi bi-bucket"></i></div><div><div class="val" data-k="storage_resources">–</div><div class="lbl">Storage resources</div></div></div>
+  <div class="card-x stat"><div class="ico s"><i class="bi bi-diagram-2"></i></div><div><div class="val" data-k="network_resources">–</div><div class="lbl">Network resources</div></div></div>
+  <div class="card-x stat"><div class="ico r"><i class="bi bi-cpu"></i></div><div><div class="val" data-k="high_cpu">–</div><div class="lbl">VMs above 70% CPU</div></div></div>
+</div>
+<div class="grid g-2 mb-3">
+  <div class="card-x"><div class="card-h"><h3>Resources by cloud provider</h3></div><div class="card-b"><div class="chart-box"><canvas id="ch-provider" aria-label="Resources by cloud provider"></canvas></div><div id="lg-provider"></div><div id="tv-provider"></div></div></div>
+  <div class="card-x"><div class="card-h"><h3>Resources by type</h3><span class="sub">split by provider</span></div><div class="card-b"><div class="chart-box"><canvas id="ch-type" aria-label="Resources by type"></canvas></div><div id="lg-type"></div><div id="tv-type"></div></div></div>
+  <div class="card-x"><div class="card-h"><h3>Running vs stopped</h3><span class="sub">virtual machines by state</span></div><div class="card-b"><div class="chart-box"><canvas id="ch-status" aria-label="Virtual machine states"></canvas></div><div id="lg-status"></div><div id="tv-status"></div></div></div>
+  <div class="card-x"><div class="card-h"><h3>Regional distribution</h3><span class="sub">regions grouped across clouds</span></div><div class="card-b"><div class="chart-box"><canvas id="ch-region" aria-label="Resources by region"></canvas></div><div id="lg-region"></div><div id="tv-region"></div></div></div>
+</div>
+<div class="card-x"><div class="card-h"><h3>Where the numbers come from</h3><span class="sub" id="dash-meta"></span></div>
+  <div class="tbl-wrap free"><table class="dt"><thead><tr><th>Source database</th><th>Source table</th><th class="num">Rows in unified view</th></tr></thead><tbody id="dash-sources"></tbody></table></div></div>

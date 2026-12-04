@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ short_name }}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/codemirror/codemirror.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <div class="brand-mark"><i class="bi bi-diagram-3"></i></div>
+      <div><div class="brand-name">MultiCloud SQL</div><div class="brand-sub">Unified query interface</div></div>
+    </div>
+    <nav class="nav-group">
+      <a class="nav-link" href="#/overview" data-view="overview"><i class="bi bi-grid-1x2"></i>Overview</a>
+      <a class="nav-link" href="#/query" data-view="query"><i class="bi bi-terminal"></i>SQL Query Editor</a>
+      <a class="nav-link" href="#/resources" data-view="resources"><i class="bi bi-hdd-stack"></i>Resource Explorer</a>
+      <a class="nav-link" href="#/providers" data-view="providers"><i class="bi bi-clouds"></i>Cloud Providers</a>
+      <a class="nav-link" href="#/join" data-view="join"><i class="bi bi-intersect"></i>Auto JOIN Builder</a>
+      <a class="nav-link" href="#/history" data-view="history"><i class="bi bi-clock-history"></i>Query History</a>
+      <a class="nav-link" href="#/benchmark" data-view="benchmark"><i class="bi bi-speedometer2"></i>Query Benchmark</a>
+      <a class="nav-link" href="#/settings" data-view="settings"><i class="bi bi-gear"></i>Settings</a>
+    </nav>
+    <div class="sidebar-foot"><span class="dot" id="health-dot"></span><span id="health-text">Checking databases…</span><br>v{{ version }}</div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+      <div><h1 id="page-title">Overview</h1><div class="crumb" id="page-crumb">Multi-cloud infrastructure at a glance</div></div>
+      <span class="sim-chip" title="No live cloud account is connected"><i class="bi bi-database"></i><span><span class="long">Simulated data: </span>local SQLite databases</span></span>
+    </header>
+    <main class="content">
+      <section class="view" id="view-overview">{% include 'dashboard.html' %}</section>
+      <section class="view" id="view-query">{% include 'query_editor.html' %}</section>
+      <section class="view" id="view-resources">{% include 'resources.html' %}</section>
+      <section class="view" id="view-providers">{% include 'providers.html' %}</section>
+      <section class="view" id="view-join">{% include 'auto_join.html' %}</section>
+      <section class="view" id="view-history">{% include 'history.html' %}</section>
+      <section class="view" id="view-benchmark">{% include 'benchmark.html' %}</section>
+      <section class="view" id="view-settings">{% include 'settings.html' %}</section>
+    </main>
+  </div>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <div class="modal fade" id="confirm-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-body p-4"><h5 id="confirm-title" class="mb-2">Are you sure?</h5><p id="confirm-text" class="text-secondary mb-4"></p>
+        <div class="d-flex justify-content-end gap-2"><button class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button><button class="btn btn-danger" id="confirm-ok">Confirm</button></div></div>
+    </div></div>
+  </div>
+
+  <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/codemirror/codemirror.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/codemirror/sql.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/codemirror/matchbrackets.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/codemirror/closebrackets.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/query_editor.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/resources.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/providers.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auto_join.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/history.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/benchmark.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/boot.js') }}"></script>
+</body>
+</html>
