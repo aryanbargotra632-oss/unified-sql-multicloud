@@ -1,0 +1,6 @@
+* text=auto
+*.db binary
+*.png binary
+*.woff2 binary
+*.woff binary
+*.sh text eol=lf

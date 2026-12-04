@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+.duckdb_extensions/
+exports/*.csv
+database/*.db
+database/.init.lock
+.pytest_cache/

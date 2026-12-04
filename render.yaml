@@ -1,0 +1,26 @@
+# Render Blueprint - New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: multicloud-sql-manager
+    runtime: python
+    plan: free                       # free tier: SQLite files are EPHEMERAL (re-seeded on each deploy/restart)
+    buildCommand: bash build.sh
+    startCommand: gunicorn app:app -c gunicorn.conf.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: QUERY_TIMEOUT_SECONDS
+        value: "10"
+    # --- Persistent storage (paid plans only) ---------------------------------
+    # 1. change `plan: free` to `plan: starter`
+    # 2. uncomment the disk block and the DATA_DIR variable below
+    # disk:
+    #   name: sqlite-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    #   (add) - key: DATA_DIR   value: /var/data

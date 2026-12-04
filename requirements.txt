@@ -1,0 +1,5 @@
+Flask>=3.0,<4.0
+duckdb>=1.1
+sqlglot>=25.0
+pandas>=2.0
+gunicorn>=22.0
