@@ -18,8 +18,7 @@ and a Flask dashboard ties it together. Everything is real: results come from ac
 | Akul Sharma | 2024a1r066 |
 | Aryan Bargotra | 2024a1r079 |
 
-5th semester - Major Project. Faculty: Ruqia Aslam / Rahul Jha.
-
+5th semester - 
 ## Quick start
 
 ```bash
