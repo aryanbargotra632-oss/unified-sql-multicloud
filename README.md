@@ -9,6 +9,17 @@ and a Flask dashboard ties it together. Everything is real: results come from ac
 
 [![Tests](../../actions/workflows/tests.yml/badge.svg)](../../actions/workflows/tests.yml)
 
+**Live demo:** _add your Render URL here after deploying (for example `https://multicloud-sql-manager.onrender.com`)_
+
+## Project team
+
+| Name | Roll no. |
+|---|---|
+| Akul Sharma | 2024a1r066 |
+| Aryan Bargotra | 2024a1r079 |
+
+5th semester - Major Project. Faculty: Ruqia Aslam / Rahul Jha.
+
 ## Quick start
 
 ```bash
@@ -117,11 +128,20 @@ All return JSON: `{"success": true, ...}` or `{"success": false, "error": {"code
 
 1. **GitHub**: `git init && git add . && git commit -m "Initial commit"`, create an empty repo on github.com, then
    `git remote add origin <url> && git push -u origin main`. (`.gitignore` already excludes `.env`, `*.db`, exports.)
-2. **Render**: New + > **Blueprint** > select the repository. `render.yaml` sets the build (`pip install`, create databases,
-   pre-install the DuckDB SQLite extension), the start command (`gunicorn app:app -c gunicorn.conf.py`), the health check
-   (`/api/health`) and environment variables (`APP_ENV=production`, generated `SECRET_KEY`). No credentials live in the code.
-   Alternatively create a Web Service manually with the same build/start commands.
+2. **Render**: New + > **Blueprint** > select the repository. `render.yaml` must be at the **top level** of the repo (not inside a
+   sub-folder) and sets the build (`bash build.sh`: installs packages, creates the databases, tries to pre-install the DuckDB
+   SQLite extension), the start command (`gunicorn app:app -c gunicorn.conf.py`), the health check (`/api/health`) and environment
+   variables (`APP_ENV=production`, generated `SECRET_KEY`). No credentials live in the code.
+   Alternatively create a Web Service manually with Build Command `bash build.sh` and the same start command.
 3. Open the `onrender.com` URL Render gives you.
+
+**Render troubleshooting**
+
+| Message | Cause and fix |
+|---|---|
+| `Blueprint file render.yaml not found on main branch` | The files are inside a wrapping folder, or `render.yaml` was not uploaded. Upload the files *inside* the project folder so `app.py`, `render.yaml` and `build.sh` show on the repo's first page. |
+| `mapping values are not allowed in this context` | A YAML syntax error in `render.yaml`. Use the `render.yaml` in this repo as is. |
+| Build fails at `pip install` | Check `.python-version` / `PYTHON_VERSION` is `3.12.x` and `requirements.txt` was uploaded. |
 
 **Persistence - important.** Render's **free** plan has an ephemeral filesystem: the sample databases are re-created automatically on every
 deploy/restart (so the app always works), but **query history is lost** on restart, and the free service sleeps after ~15 minutes idle (first
